@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吉他调音辅助</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎸 吉他调音辅助</h1>
+      <p>标准调弦 A=440Hz · 点击开始后对着麦克风弹奏</p>
+    </header>
+
+    <div class="gauge-wrapper">
+      <canvas id="gauge"></canvas>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-box">
+        <div class="label">频率</div>
+        <div class="value" id="freq-display">-- Hz</div>
+      </div>
+      <div class="indicator" id="indicator">
+        <div class="dot idle" id="indicator-dot"></div>
+        <span id="indicator-text">未启动</span>
+      </div>
+      <div class="info-box">
+        <div class="label">音名</div>
+        <div class="value note" id="note-display">--</div>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-box">
+        <div class="label">偏差</div>
+        <div class="value" id="cents-display">-- ¢</div>
+      </div>
+    </div>
+
+    <div class="target-row">
+      <span id="target-info">选择一根弦开始调音</span>
+    </div>
+
+    <div class="strings-panel">
+      <div class="panel-label">选择弦</div>
+      <div class="strings-row">
+        <button class="string-btn" data-string="6">
+          <span class="string-num">6弦</span>
+          <span class="string-note">E2</span>
+        </button>
+        <button class="string-btn" data-string="5">
+          <span class="string-num">5弦</span>
+          <span class="string-note">A2</span>
+        </button>
+        <button class="string-btn" data-string="4">
+          <span class="string-num">4弦</span>
+          <span class="string-note">D3</span>
+        </button>
+        <button class="string-btn" data-string="3">
+          <span class="string-num">3弦</span>
+          <span class="string-note">G3</span>
+        </button>
+        <button class="string-btn" data-string="2">
+          <span class="string-num">2弦</span>
+          <span class="string-note">B3</span>
+        </button>
+        <button class="string-btn" data-string="1">
+          <span class="string-num">1弦</span>
+          <span class="string-note">E4</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="btn-toggle" id="btn-toggle">开始调音</button>
+
+    <footer>
+      纯浏览器端运行 · Web Audio API + 自相关算法 · 无需安装
+    </footer>
+  </div>
+
+  <script src="tuner.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
